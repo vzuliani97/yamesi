@@ -1,0 +1,9 @@
+# Gitleaks reads this file from the repository root. It keeps every default rule and only skips the
+# CUFE test vectors: each QR line ends in "documentkey=<CUFE>", a public SHA-384 of invoice data that is
+# printed on every invoice, not a credential.
+[extend]
+useDefault = true
+
+[allowlist]
+description = "Public CUFE hashes in the invoice test vectors"
+paths = ['''backend/test/contracts/cufe-vectors\.json''']

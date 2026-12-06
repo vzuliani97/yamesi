@@ -27,10 +27,10 @@ Everything in this repository, end to end:
 
 - **Data model and migrations:** gold lots in integer milligrams, pieces that consume gold from their lot, gap-free invoice numbering, VAT split per line, petty cash, daily closings and an audit log, all in plain versioned SQL with database constraints as the last line of defense.
 - **API (NestJS):** authentication with roles, Zod validation on every input, idempotent invoices, row and advisory locks for concurrency, image uploads checked by content and stripped of metadata before they reach S3, and a uniform `{error:{code,message}}` format.
-- **Colombian invoice:** the PDF layout, CUFE with SHA-384 checked against the DIAN's official example, the QR, the total in words and the lifetime gold warranty.
+- **Colombian invoice:** the PDF layout, CUFE with SHA-384 checked against the DIAN's official example, the QR, the total in words and the lifetime gold warranty, plus an independent CUFE checker in Python (`tools/dian_check`) that recomputes any invoice's CUFE from its data.
 - **Frontend (React):** the point of sale with catalog photos, the invoice panel, the inventory portal with photo upload, petty cash with receipt photos, closing, reports and the assistant screen.
 - **AI assistant:** a local model (Ollama) limited to five read-only aggregate tools, with an evaluation of its answers.
-- **Delivery and quality:** Docker Compose for the whole stack, non-root containers, a scripted business day (`make demo`), 74 automated tests and CI with CodeQL, Gitleaks, `npm audit`, a Trivy image scan and an OWASP ZAP scan of the running stack.
+- **Delivery and quality:** Docker Compose for the whole stack, non-root containers, a scripted business day (`make demo`), 95 automated tests and CI with CodeQL, Gitleaks, `npm audit`, a Trivy image scan and an OWASP ZAP scan of the running stack.
 
 ## Processes, step by step
 
@@ -120,7 +120,7 @@ Gold by karat across lots, stock and sales; gross margin without VAT from costs 
 | Backend | Node.js 24, NestJS 11, Zod 4, JWT, bcrypt, Helmet, PDFKit, `qrcode` (CUFE with SHA-384 as defined by the DIAN) |
 | Data and storage | PostgreSQL 16 (plain SQL, versioned migrations), S3 through AWS SDK v3; RustFS as the local S3 server |
 | Infrastructure and DevOps | Docker multi-stage images running as non-root, Docker Compose; the business's real system runs on AWS EC2 and S3 |
-| CI/CD and quality | GitHub Actions (actions pinned by SHA), Jest + Supertest: 74 tests (36 unit, 36 integration against PostgreSQL, 2 against RustFS), Dependabot |
+| CI/CD and quality | GitHub Actions (actions pinned by SHA), Jest + Supertest: 79 tests (41 unit, 36 integration against PostgreSQL, 2 against RustFS); pytest: 16 tests of the Python CUFE checker; Dependabot |
 | Security | CodeQL, Gitleaks, `npm audit`, Trivy image scan, OWASP ZAP baseline (DAST), an image-metadata check, login lockout, uploads checked by content and stripped of metadata |
 | AI (optional) | Ollama with Qwen2.5 3B and tool calling, limited to five read-only tools |
 
@@ -201,6 +201,7 @@ What the PDF carries, and where the requirement comes from:
 | CUFE (SHA-384) and a QR with the document data and the DIAN lookup URL, on every page | Resolución 000165 de 2023, technical annex 11.1.6 and 11.1.7 |
 
 - **CUFE verified:** the implementation reproduces the official example of the technical annex (section 11.1.6.1) byte for byte, as a unit test.
+- **Checked twice, in two languages:** `tools/dian_check` (Python, standard library only) recomputes the CUFE and the QR text on its own. The API and the checker both test against the same vectors (`backend/test/contracts/cufe-vectors.json`: the DIAN example plus store invoices), so CI fails if they ever disagree. It also verifies a single invoice: `python3 tools/dian_check/dian_check.py verify invoice.json` exits 1 when the printed CUFE does not match the invoice's data.
 - **Idempotent invoices:** every invoice field is part of the request hash. Repeating a request with the same `Idempotency-Key` returns the same invoice, number and CUFE. The same key with different data (another email, for instance) is a `409`.
 - **DIAN numbering range:** a number outside the authorized range is refused, without consuming the number or the pieces.
 - **Store settings:** issuer data, resolution and warranty text come from environment variables (`STORE_*`, `DIAN_*`, `INVOICE_PREFIX`, `VAT_RATE_PERCENT`). The defaults are **fictitious on purpose**: NIT `000000000-0`, resolution `00000000000000`.

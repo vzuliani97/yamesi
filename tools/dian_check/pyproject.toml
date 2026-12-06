@@ -1,0 +1,12 @@
+[project]
+name = "dian-check"
+version = "1.0.0"
+description = "Independent CUFE and QR checker for Colombian electronic invoices (Resolución DIAN 000165 de 2023)"
+requires-python = ">=3.11"
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 120
