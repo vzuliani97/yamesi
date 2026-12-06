@@ -101,6 +101,27 @@ jobs:
         if: always()
         run: docker compose --profile test down -v
 
+  dian-check:
+    name: CUFE checker (Python, pytest)
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    defaults:
+      run:
+        working-directory: tools/dian_check
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.13"
+      - run: pip install pytest==9.2.0 ruff==0.17.6
+      - name: Lint
+        run: ruff check .
+      - name: Unit tests (DIAN example, validation, verify command)
+        run: pytest -q
+      # Same vectors the API's unit tests check: the TypeScript and Python implementations must agree.
+      - name: Agree with the API on every contract vector
+        run: python3 dian_check.py vectors
+
   security:
     name: Security (secrets, dependencies)
     runs-on: ubuntu-latest

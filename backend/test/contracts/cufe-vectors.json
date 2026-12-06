@@ -1,0 +1,85 @@
+{
+  "description": "CUFE and QR test vectors. The API (TypeScript) and tools/dian_check (Python) both check themselves against this file.",
+  "vectors": [
+    {
+      "name": "Official example, Resolución DIAN 000165 de 2023, annex 11.1.6.1",
+      "input": {
+        "numFac": "323200000129",
+        "fecFac": "2019-01-16",
+        "horFac": "10:53:10-05:00",
+        "valFac": "1500000.00",
+        "valImp1": "285000.00",
+        "valImp2": "0.00",
+        "valImp3": "0.00",
+        "valTot": "1785000.00",
+        "nitOfe": "700085371",
+        "numAdq": "800199436",
+        "clTec": "693ff6f2a553c3646a063436fd4dd9ded0311471",
+        "tipoAmbiente": "1"
+      },
+      "valOtroIm": "0.00",
+      "cufe": "8bb918b19ba22a694f1da11c643b5e9de39adf60311cf179179e9b33381030bcd4c3c3f156c506ed5908f9276f5bd9b4",
+      "qr": "NumFac: 323200000129\nFecFac: 2019-01-16\nHorFac: 10:53:10-05:00\nNitFac: 700085371\nDocAdq: 800199436\nValFac: 1500000.00\nValIva: 285000.00\nValOtroIm: 0.00\nValTolFac: 1785000.00\nCUFE: 8bb918b19ba22a694f1da11c643b5e9de39adf60311cf179179e9b33381030bcd4c3c3f156c506ed5908f9276f5bd9b4\nhttps://catalogo-vpfe.dian.gov.co/document/searchqr?documentkey=8bb918b19ba22a694f1da11c643b5e9de39adf60311cf179179e9b33381030bcd4c3c3f156c506ed5908f9276f5bd9b4"
+    },
+    {
+      "name": "Store invoice: 18k ring, 19% VAT, buyer with cédula, demo NIT and technical key, test environment",
+      "input": {
+        "numFac": "FV12",
+        "fecFac": "2026-11-27",
+        "horFac": "15:42:08-05:00",
+        "valFac": "1386555.00",
+        "valImp1": "263445.00",
+        "valImp2": "0.00",
+        "valImp3": "0.00",
+        "valTot": "1650000.00",
+        "nitOfe": "000000000",
+        "numAdq": "1036654321",
+        "clTec": "clave-tecnica-de-demostracion",
+        "tipoAmbiente": "2"
+      },
+      "valOtroIm": "0.00",
+      "cufe": "e96c9a7cb028cd97cd543143023f8d26487dca5b8e66d89723d50f2eb45acad8d7568270efc16a44b7889022026ffc9d",
+      "qr": "NumFac: FV12\nFecFac: 2026-11-27\nHorFac: 15:42:08-05:00\nNitFac: 000000000\nDocAdq: 1036654321\nValFac: 1386555.00\nValIva: 263445.00\nValOtroIm: 0.00\nValTolFac: 1650000.00\nCUFE: e96c9a7cb028cd97cd543143023f8d26487dca5b8e66d89723d50f2eb45acad8d7568270efc16a44b7889022026ffc9d\nhttps://catalogo-vpfe-hab.dian.gov.co/document/searchqr?documentkey=e96c9a7cb028cd97cd543143023f8d26487dca5b8e66d89723d50f2eb45acad8d7568270efc16a44b7889022026ffc9d"
+    },
+    {
+      "name": "Final consumer without id (222222222222), several pieces",
+      "input": {
+        "numFac": "FV13",
+        "fecFac": "2026-11-27",
+        "horFac": "16:05:51-05:00",
+        "valFac": "2731092.00",
+        "valImp1": "518908.00",
+        "valImp2": "0.00",
+        "valImp3": "0.00",
+        "valTot": "3250000.00",
+        "nitOfe": "000000000",
+        "numAdq": "222222222222",
+        "clTec": "clave-tecnica-de-demostracion",
+        "tipoAmbiente": "2"
+      },
+      "valOtroIm": "0.00",
+      "cufe": "64523b23d696514011e0b9e0d683d00965297d1fd0dc496a9234b501c6b7bacdb1a7fb50502aca65d7a175a825465ab4",
+      "qr": "NumFac: FV13\nFecFac: 2026-11-27\nHorFac: 16:05:51-05:00\nNitFac: 000000000\nDocAdq: 222222222222\nValFac: 2731092.00\nValIva: 518908.00\nValOtroIm: 0.00\nValTolFac: 3250000.00\nCUFE: 64523b23d696514011e0b9e0d683d00965297d1fd0dc496a9234b501c6b7bacdb1a7fb50502aca65d7a175a825465ab4\nhttps://catalogo-vpfe-hab.dian.gov.co/document/searchqr?documentkey=64523b23d696514011e0b9e0d683d00965297d1fd0dc496a9234b501c6b7bacdb1a7fb50502aca65d7a175a825465ab4"
+    },
+    {
+      "name": "Other taxes present (consumption tax and ICA) go in their own slots",
+      "input": {
+        "numFac": "FV14",
+        "fecFac": "2026-12-01",
+        "horFac": "09:00:00-05:00",
+        "valFac": "100000.00",
+        "valImp1": "19000.00",
+        "valImp2": "8000.00",
+        "valImp3": "966.00",
+        "valTot": "127966.00",
+        "nitOfe": "000000000",
+        "numAdq": "1036654321",
+        "clTec": "clave-tecnica-de-demostracion",
+        "tipoAmbiente": "2"
+      },
+      "valOtroIm": "8966.00",
+      "cufe": "0ae0b76dc0dc6339179618b4f602896d33ba45759cef30f37a17349ad1f64bbbf393522d84f868597df475d769dae2b6",
+      "qr": "NumFac: FV14\nFecFac: 2026-12-01\nHorFac: 09:00:00-05:00\nNitFac: 000000000\nDocAdq: 1036654321\nValFac: 100000.00\nValIva: 19000.00\nValOtroIm: 8966.00\nValTolFac: 127966.00\nCUFE: 0ae0b76dc0dc6339179618b4f602896d33ba45759cef30f37a17349ad1f64bbbf393522d84f868597df475d769dae2b6\nhttps://catalogo-vpfe-hab.dian.gov.co/document/searchqr?documentkey=0ae0b76dc0dc6339179618b4f602896d33ba45759cef30f37a17349ad1f64bbbf393522d84f868597df475d769dae2b6"
+    }
+  ]
+}
