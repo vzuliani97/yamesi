@@ -1,5 +1,6 @@
 # Yamesi Core — Business Operations & Traceability System
 
+[![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/vzuliani97/yamesi/badge)](https://scorecard.dev/viewer/?uri=github.com/vzuliani97/yamesi)
 [![CI](https://github.com/vzuliani97/yamesi/actions/workflows/ci.yml/badge.svg)](https://github.com/vzuliani97/yamesi/actions/workflows/ci.yml)
 [![CodeQL](https://github.com/vzuliani97/yamesi/actions/workflows/codeql.yml/badge.svg)](https://github.com/vzuliani97/yamesi/actions/workflows/codeql.yml)
 
